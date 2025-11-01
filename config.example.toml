@@ -1,0 +1,272 @@
+# Example configuration file for Requestation
+# ============================================================================
+# Requestation Configuration File
+# ============================================================================
+# Copy this file to config.toml and customize for your environment
+# All sections are required unless marked as optional
+
+# ============================================================================
+# Server Configuration
+# ============================================================================
+[server]
+# Full base URL including protocol and port (used for OAuth redirects and URL generation)
+hostname = "http://localhost:8080"
+
+# Server bind address (0.0.0.0 = all interfaces, 127.0.0.1 = localhost only)
+address = "0.0.0.0"
+
+# Server port
+port = 3000
+
+# Request capture mode: "subdomains", "paths", or "all"
+# - "subdomains": Subdomain-based capture only (e.g., happy-ocean-run-crimson.localhost)
+#                 Requires wildcard DNS (*.yourdomain.com)
+# - "paths":      Path-based capture only (e.g., /capture/subdomain-name/path)
+#                 Works without wildcard DNS
+# - "all":        Both methods enabled (maximum flexibility)
+capture_mode = "all"
+
+# ============================================================================
+# Database Configuration
+# ============================================================================
+[database]
+# Database connection URL
+# Supports PostgreSQL and SQLite
+
+# PostgreSQL (recommended for production with multiple users)
+# Format: postgres://username:password@host:port/database
+# url = "postgres://user:password@localhost/requestation"
+
+# SQLite (good for single-user or development)
+# Format: sqlite:path/to/database.db or sqlite::memory: for in-memory
+url = "sqlite:./requestation.db"
+# url = "sqlite::memory:"  # In-memory database (data lost on restart)
+
+# Maximum number of database connections in the pool
+max_connections = 10
+
+# ============================================================================
+# Authentication Configuration
+# ============================================================================
+[auth]
+# JWT secret key for signing tokens (CHANGE THIS IN PRODUCTION!)
+# Generate a secure random string: openssl rand -base64 32
+jwt_secret = "your-secret-key-change-this-in-production"
+
+# JWT token expiration time in hours
+jwt_expiration_hours = 1
+
+# JWT token refresh interval in hours (should be less than jwt_expiration_hours)
+# Frontend will automatically refresh tokens at this interval to prevent session expiration
+jwt_refresh_interval_minutes = 5
+
+# HTTP-only cookie settings
+cookie_name = "requestation_auth_token"
+cookie_max_age_days = 30
+cookie_secure = false  # Set to true in production with HTTPS
+cookie_same_site = "Strict"  # "Strict" or "Lax" (use "Lax" if you need cross-site requests)
+
+# Enable built-in username/password login
+# Set to false if you only want to use external providers (OIDC/LDAP/SAML)
+enable_username_password_login = true
+
+# Enable user registration via username/password
+# Set to false to disable the registration page and API endpoint
+# Users can still be created by admins or through external auth providers
+enable_registration = true
+
+# Enable subdomain response configuration
+# Set to false to disable the subdomain configuration UI and API endpoint
+# When disabled, all captured requests will receive a 200 OK response with no custom headers or body
+enable_subdomain_configuration = true
+
+# Authentication providers (OIDC, LDAP, SAML)
+# You can configure multiple providers of any type
+# Uncomment and configure the providers you want to use
+
+# ============================================================================
+# OIDC Provider Examples
+# ============================================================================
+
+# Example 1: Google OAuth
+# [[auth.providers]]
+# name = "Google"
+# type = "oidc"
+# icon_url = "https://www.google.com/favicon.ico"  # Optional: icon for the login button
+# issuer_url = "https://accounts.google.com"
+# client_id = "your-google-client-id.apps.googleusercontent.com"
+# client_secret = "your-google-client-secret"
+# scopes = ["openid", "email", "profile"]  # Optional: defaults to ["openid", "email"]
+
+# Example 2: AWS Cognito
+# [[auth.providers]]
+# name = "AWS Cognito"
+# type = "oidc"
+# icon_url = "https://a0.awsstatic.com/libra-css/images/logos/aws_logo_smile_1200x630.png"
+# issuer_url = "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_XXXXXXXXX"  # Replace with your User Pool ID
+# client_id = "your-cognito-app-client-id"
+# client_secret = "your-cognito-app-client-secret"
+# scopes = ["openid", "email"]
+
+# Example 3: Okta
+# [[auth.providers]]
+# name = "Okta"
+# type = "oidc"
+# icon_url = "https://www.okta.com/sites/default/files/Okta_Logo_BrightBlue_Medium.png"
+# issuer_url = "https://your-domain.okta.com/oauth2/default"  # Replace with your Okta domain
+# client_id = "your-okta-client-id"
+# client_secret = "your-okta-client-secret"
+# scopes = ["openid", "email", "profile"]
+
+# Example 4: Azure AD / Microsoft Entra ID
+# [[auth.providers]]
+# name = "Microsoft"
+# type = "oidc"
+# icon_url = "https://www.microsoft.com/favicon.ico"
+# issuer_url = "https://login.microsoftonline.com/your-tenant-id/v2.0"  # Replace with your tenant ID
+# client_id = "your-azure-app-client-id"
+# client_secret = "your-azure-app-client-secret"
+# scopes = ["openid", "email", "profile"]
+
+# Example 5: Keycloak
+# [[auth.providers]]
+# name = "Keycloak"
+# type = "oidc"
+# issuer_url = "https://keycloak.example.com/realms/your-realm"  # Replace with your Keycloak realm
+# client_id = "your-keycloak-client-id"
+# client_secret = "your-keycloak-client-secret"
+# scopes = ["openid", "email", "profile"]
+
+# ============================================================================
+# LDAP Provider Examples
+# ============================================================================
+# Note: LDAP users authenticate using the username/password form, not a separate button
+
+# Example 1: Active Directory
+# [[auth.providers]]
+# name = "Corporate AD"
+# type = "ldap"
+# host = "ldap.company.com"
+# port = 636
+# tls_enabled = true
+# tls_skip_verify = false  # Set to true only for testing with self-signed certs
+# tls_ca_file = "/path/to/ca-cert.pem"  # Optional: CA certificate for TLS verification
+# bind_dn = "CN=Service Account,OU=Users,DC=company,DC=com"
+# bind_password = "service-account-password"
+# user_base_dn = "OU=Users,DC=company,DC=com"
+# user_filter = "(sAMAccountName={username})"  # Active Directory user filter
+# email_attribute = "mail"  # Optional: LDAP attribute for email
+# group_base_dn = "OU=Groups,DC=company,DC=com"  # Optional: for group filtering
+# group_filter = "(member={user_dn})"  # Optional: group membership filter
+# group_required = ["CN=VPN Users,OU=Groups,DC=company,DC=com"]  # Optional: required groups
+
+# Example 2: OpenLDAP
+# [[auth.providers]]
+# name = "OpenLDAP"
+# type = "ldap"
+# host = "ldap.example.com"
+# port = 389
+# tls_enabled = false
+# tls_skip_verify = false
+# bind_dn = "cn=admin,dc=example,dc=com"
+# bind_password = "admin-password"
+# user_base_dn = "ou=people,dc=example,dc=com"
+# user_filter = "(uid={username})"  # OpenLDAP typically uses 'uid'
+# email_attribute = "mail"
+# group_base_dn = "ou=groups,dc=example,dc=com"
+# group_filter = "(memberUid={username})"
+# group_required = []  # Empty array means no group requirement
+
+# ============================================================================
+# SAML Provider Examples
+# ============================================================================
+
+# Example 1: Okta SAML
+# [[auth.providers]]
+# name = "Okta SAML"
+# type = "saml"
+# icon_url = "https://www.okta.com/sites/default/files/Okta_Logo_BrightBlue_Medium.png"
+# metadata_url = "https://your-domain.okta.com/app/your-app-id/sso/saml/metadata"  # IDP metadata URL
+# sp_entity_id = "https://your-app.com/saml"  # Your application's entity ID
+# sp_acs_url = "https://your-app.com/api/auth/saml/okta-saml/callback"  # Assertion Consumer Service URL
+# sp_certificate_file = "/path/to/sp-cert.pem"  # Optional: Service Provider certificate
+
+# Example 2: Azure AD SAML
+# [[auth.providers]]
+# name = "Azure SAML"
+# type = "saml"
+# icon_url = "https://www.microsoft.com/favicon.ico"
+# metadata_url = "https://login.microsoftonline.com/your-tenant-id/federationmetadata/2007-06/federationmetadata.xml"
+# sp_entity_id = "https://your-app.com/saml"
+# sp_acs_url = "https://your-app.com/api/auth/saml/azure-saml/callback"
+
+# Example 3: Generic SAML IDP
+# [[auth.providers]]
+# name = "Enterprise SSO"
+# type = "saml"
+# metadata_url = "https://sso.company.com/metadata"  # Your IDP's metadata URL
+# sp_entity_id = "https://your-app.com/saml"
+# sp_acs_url = "https://your-app.com/api/auth/saml/enterprise-sso/callback"
+# sp_certificate_file = "/path/to/sp-cert.pem"
+
+# ============================================================================
+# Limits and Cleanup Configuration
+# ============================================================================
+[limits]
+# Maximum number of subdomains each user can create
+max_subdomains_per_user = 3
+
+# How long to keep captured requests (in hours)
+# Requests older than this will be automatically deleted
+cleanup_request_retention_hours = 1  # 1 hour
+
+# How often to run the cleanup task (in seconds)
+cleanup_interval_seconds = 300  # 5 minutes
+
+# Rate limiting configuration (applies to request subdomains/capture endpoints)
+rate_limit_enabled = false  # Set to true to enable rate limiting
+rate_limit_max_requests = 100  # Maximum requests per subdomain within the time window
+rate_limit_window_seconds = 60  # Time window in seconds
+
+# Maximum request body size in bytes
+# Requests larger than this will be rejected with 413 Payload Too Large
+max_request_body_size_bytes = 10485760  # 10 MB (10 * 1024 * 1024)
+
+# ============================================================================
+# Security Configuration
+# ============================================================================
+[security]
+# Allowed origins for CORS requests
+# Add your frontend URL(s) here
+cors_allow_origins = ["http://localhost:8080", "http://localhost:3000"]
+
+# Enable Content Security Policy (CSP) headers
+csp_enabled = true
+
+# Content Security Policy directives
+# This policy allows the application to function while providing security
+# Customize based on your specific needs
+csp_directives = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' ws: wss:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+
+# CSP Directive Explanation:
+# - default-src 'self': Only allow resources from same origin by default
+# - script-src 'self' 'unsafe-inline' 'unsafe-eval': Allow scripts from same origin, inline scripts, and eval (needed for Leptos)
+# - style-src 'self' 'unsafe-inline': Allow styles from same origin and inline styles (needed for Tailwind)
+# - img-src 'self' data: https:: Allow images from same origin, data URIs, and HTTPS sources
+# - font-src 'self' data:: Allow fonts from same origin and data URIs
+# - connect-src 'self' ws: wss:: Allow connections to same origin and WebSocket (needed for real-time updates)
+# - frame-ancestors 'none': Prevent the page from being embedded in iframes (clickjacking protection)
+# - base-uri 'self': Restrict base tag to same origin
+# - form-action 'self': Only allow form submissions to same origin
+
+# Enable CSRF (Cross-Site Request Forgery) protection
+# Uses Double Submit Cookie pattern
+# Frontend must include the CSRF token header matching the CSRF cookie
+csrf_enabled = true
+
+# CSRF cookie name (stored in browser)
+csrf_cookie_name = "requestation_csrf_token"
+
+# CSRF header name (sent with requests)
+# Frontend must include this header with the token value for POST/PUT/DELETE/PATCH requests
+csrf_header_name = "X-Requestation-CSRF-Token"

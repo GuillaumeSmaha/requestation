@@ -1,0 +1,40 @@
+[package]
+name = "frontend"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+common = { path = "../common" }
+
+# Leptos
+leptos = { version = "0.8", features = ["csr"] }
+leptos_meta = { version = "0.8" }
+leptos_router = { version = "0.8" }
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+quick-xml = { workspace = true }
+
+# HTTP client
+gloo-net = { version = "0.6", features = ["http"] }
+
+# WebSocket and timers
+gloo-timers = { version = "0.3", features = ["futures"] }
+
+# WASM
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+console_error_panic_hook = "0.1"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Window", "Storage", "WebSocket", "MessageEvent", "ErrorEvent", "CloseEvent", "Document", "HtmlDocument", "Event", "EventTarget"] }
+
+# Time
+chrono = { workspace = true }
+
+# UUID
+uuid = { workspace = true, default-features = false, features = ["js"] }
+urlencoding = { workspace = true }

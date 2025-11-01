@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Triangle spikes around the circle -->
+  <g id="spikes">
+    <!-- Spike at 0° (top) -->
+    <polygon points="200,0 180,70 220,70" fill="#4c1d95"/>
+    <!-- Spike at 30° -->
+    <polygon points="335,65 211,128 237,154" fill="#4c1d95"/>
+    <!-- Spike at 60° -->
+    <polygon points="400,200 246,160 256,188" fill="#4c1d95"/>
+    <!-- Spike at 90° (right) -->
+    <polygon points="400,200 330,180 330,220" fill="#4c1d95"/>
+    <!-- Spike at 120° -->
+    <polygon points="400,200 256,212 246,240" fill="#4c1d95"/>
+    <!-- Spike at 150° -->
+    <polygon points="335,335 237,246 211,272" fill="#4c1d95"/>
+    <!-- Spike at 180° (bottom) -->
+    <polygon points="200,400 220,330 180,330" fill="#4c1d95"/>
+    <!-- Spike at 210° -->
+    <polygon points="65,335 189,272 163,246" fill="#4c1d95"/>
+    <!-- Spike at 240° -->
+    <polygon points="0,200 154,240 144,212" fill="#4c1d95"/>
+    <!-- Spike at 270° (left) -->
+    <polygon points="0,200 70,220 70,180" fill="#4c1d95"/>
+    <!-- Spike at 300° -->
+    <polygon points="0,200 144,188 154,160" fill="#4c1d95"/>
+    <!-- Spike at 330° -->
+    <polygon points="65,65 163,154 189,128" fill="#4c1d95"/>
+  </g>
+  
+  <circle cx="200" cy="200" r="140" stroke="#7c3aed" stroke-width="16" fill="#a78bfa"/> <!-- Larger main circle filled with light purple -->
+
+  <!-- The R -->
+  <text x="50%" y="136" text-anchor="middle" font-family="'Montserrat', 'Arial Black', Arial, sans-serif" font-size="96" font-weight="900" fill="white" dominant-baseline="middle">R</text>
+  <!-- The arrow: dotted then solid, centered horizontally at y=200 -->
+  <g>
+    <!-- Dotted line (left half) -->
+    <line x1="100" y1="200" x2="200" y2="200" stroke="white" stroke-width="10" stroke-dasharray="10,14"/>
+    <!-- Solid line (right half) -->
+    <line x1="200" y1="200" x2="282" y2="200" stroke="white" stroke-width="10"/>
+    <!-- Arrowhead as sharp triangle -->
+    <polygon points="282,190 282,210 300,200" fill="white"/>
+  </g>
+  <!-- The name Requestation, mirrored to the R -->
+  <text x="50%" y="264" text-anchor="middle" font-family="'Montserrat', 'Arial Black', Arial, sans-serif" font-size="28" font-weight="700" fill="white">Requestation</text>
+</svg>

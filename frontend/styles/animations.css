@@ -1,0 +1,45 @@
+/* Flash animation for new WebSocket requests */
+@keyframes flash-new {
+    0% {
+        background-color: #3b82f6;
+        transform: scale(1.02);
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+    }
+    25% {
+        background-color: #60a5fa;
+        transform: scale(1.01);
+        box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+    }
+    50% {
+        background-color: #93c5fd;
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    }
+    75% {
+        background-color: #dbeafe;
+        transform: scale(1);
+        box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+    }
+    100% {
+        background-color: transparent;
+        transform: scale(1);
+        box-shadow: none;
+    }
+}
+
+@keyframes flash-new {
+    0% {
+        background-color: #dbeafe;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+    }
+    100% {
+        background-color: transparent;
+        border-color: #e5e7eb;
+        box-shadow: none;
+    }
+}
+
+.flash-animation {
+    animation: flash-new 2s ease-out;
+}
